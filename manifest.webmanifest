@@ -1,0 +1,17 @@
+{
+  "name": "Árfolyam – valutaváltó",
+  "short_name": "Árfolyam",
+  "description": "Valutaváltó a világ kb. 160 pénznemével, árfolyam-grafikonnal és kedvencekkel.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9eaec",
+  "theme_color": "#141517",
+  "lang": "hu",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

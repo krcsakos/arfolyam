@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Árfolyam – valutaváltó</title>
+<meta name="description" content="Gyors, ingyenes valutaváltó a világ kb. 160 pénznemével, árfolyam-grafikonnal, kedvencekkel. Telepíthető a telefonra, offline is működik.">
+<meta name="theme-color" content="#e9eaec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('arf.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Árfolyam">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 21h18M7 21l4-9 4 5 4-8 6 12" fill="none" stroke="#ff4f00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Árfolyam</span>
+    </a>
+    <div class="tools">
+      <button id="lang" class="chip" type="button" aria-label="Nyelv / Language">EN</button>
+      <button id="theme" class="chip icon" type="button" aria-label="Világos / sötét mód">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+      <button id="install" class="chip" type="button" hidden data-t="install">Telepítés</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="offline" class="notice" hidden></div>
+
+  <section class="conv" aria-labelledby="convTitle">
+    <h1 id="convTitle" data-t="title">Valutaváltó</h1>
+
+    <div class="pair">
+      <div class="field">
+        <label for="amount" data-t="amount">Összeg</label>
+        <div class="row">
+          <input id="amount" inputmode="decimal" autocomplete="off" value="100">
+          <button id="fromBtn" class="cur" type="button" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+      <button id="swap" class="swap" type="button" aria-label="Csere">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4v14m0 0-3-3m3 3 3-3M17 20V6m0 0-3 3m3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="field">
+        <label data-t="result">Eredmény</label>
+        <div class="row">
+          <output id="result" class="out" aria-live="polite">–</output>
+          <button id="toBtn" class="cur" type="button" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+    </div>
+
+    <p id="rateLine" class="rateline">–</p>
+    <p id="meta" class="meta"></p>
+
+    <div class="bs">
+      <div class="bshead">
+        <h2 data-t="bsTitle">Vételi és eladási ár (becslés)</h2>
+        <label class="spread"><span data-t="spread">Árrés</span>
+          <select id="spread">
+            <option value="0.005">0,5%</option>
+            <option value="0.01">1%</option>
+            <option value="0.02" selected>2%</option>
+            <option value="0.035">3,5%</option>
+            <option value="0.05">5%</option>
+          </select>
+        </label>
+      </div>
+      <div class="bsgrid">
+        <div><span data-t="buy">Bank vesz tőled</span><strong id="buy">–</strong></div>
+        <div><span data-t="mid">Középárfolyam</span><strong id="mid">–</strong></div>
+        <div><span data-t="sell">Bank elad neked</span><strong id="sell">–</strong></div>
+      </div>
+      <p class="fine" data-t="bsNote">A középárfolyam valós piaci adat. A vételi és eladási ár a választott árréssel számolt becslés: bankoknál jellemzően 1–3%, készpénzes váltóknál akár 5% is lehet.</p>
+    </div>
+  </section>
+
+  <section class="chart" aria-labelledby="chartTitle">
+    <div class="charthead">
+      <div>
+        <h2 id="chartTitle">–</h2>
+        <p id="chg" class="chg"></p>
+      </div>
+      <div class="ranges" role="tablist">
+        <button type="button" data-r="7">1H</button>
+        <button type="button" data-r="30" class="on">1M</button>
+        <button type="button" data-r="365">1É</button>
+        <button type="button" data-r="1825">5É</button>
+      </div>
+    </div>
+    <div class="plot">
+      <svg id="svg" role="img" aria-label="Árfolyam grafikon"></svg>
+      <div id="tip" class="tip" hidden></div>
+      <p id="chartMsg" class="chartmsg" hidden></p>
+    </div>
+    <div class="stats">
+      <div><span data-t="low">Legalacsonyabb</span><strong id="sLow">–</strong></div>
+      <div><span data-t="high">Legmagasabb</span><strong id="sHigh">–</strong></div>
+      <div><span data-t="avg">Átlag</span><strong id="sAvg">–</strong></div>
+    </div>
+  </section>
+
+  <section class="favs" aria-labelledby="favTitle">
+    <div class="favhead">
+      <h2 id="favTitle" data-t="favs">Kedvencek</h2>
+      <button id="addFav" class="chip" type="button" data-t="addFav">+ Hozzáadás</button>
+    </div>
+    <ul id="favList" class="favlist"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-t="foot">Adatok: Európai Központi Bank (Frankfurter) és a nyílt currency-api. Napi frissítésű középárfolyamok, tájékoztató jellegűek.</p>
+  </div>
+</footer>
+
+<dialog id="picker" aria-labelledby="pickTitle">
+  <form method="dialog" class="pick">
+    <div class="pickhead">
+      <h2 id="pickTitle" data-t="pick">Pénznem választása</h2>
+      <button class="close" value="cancel" aria-label="Bezárás">×</button>
+    </div>
+    <input id="search" type="search" autocomplete="off" data-tp="search" placeholder="Keresés: euró, USD, jen…">
+    <ul id="curList" class="curlist"></ul>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
